@@ -1,0 +1,7 @@
+Time_ns,Data_in,FaultMask,FaultValue,CRC_out
+15000,a5a5,0000,0000,ffff
+35000,1234,000f,000a,fffe
+55000,0f0f,00ff,0055,efdd
+75000,ffff,ffff,aaaa,cf9b
+95000,8000,8000,0000,9f36
+115000,0001,8000,8000,2e4d
