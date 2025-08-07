@@ -1,0 +1,82 @@
+STIL 1.0;
+Signals {
+  clk, reset, enable, fault_mask, fault_value, data_in, crc_out;
+};
+WaveformTable basic_wave {
+  Period 10000;
+  Waveforms {
+    "W1" {
+      clk: P P;
+      reset: L;
+      enable: H;
+      fault_mask: N;
+      fault_value: N;
+      data_in: N;
+      crc_out: C;
+    }
+  }
+};
+Pattern FaultMaskedCRC {
+  WaveformTable basic_wave;
+  PatternBurst {
+    V {
+      clk       = L;
+      reset     = L;
+      enable    = H;
+      fault_mask = 0000;
+      fault_value = 0000;
+      data_in   = a5a5;
+      crc_out   = ffff;
+    };
+    
+    V {
+      clk       = L;
+      reset     = L;
+      enable    = H;
+      fault_mask = 000f;
+      fault_value = 000a;
+      data_in   = 1234;
+      crc_out   = fffe;
+    };
+    
+    V {
+      clk       = L;
+      reset     = L;
+      enable    = H;
+      fault_mask = 00ff;
+      fault_value = 0055;
+      data_in   = 0f0f;
+      crc_out   = efdd;
+    };
+    
+    V {
+      clk       = L;
+      reset     = L;
+      enable    = H;
+      fault_mask = ffff;
+      fault_value = aaaa;
+      data_in   = ffff;
+      crc_out   = cf9b;
+    };
+    
+    V {
+      clk       = L;
+      reset     = L;
+      enable    = H;
+      fault_mask = 8000;
+      fault_value = 0000;
+      data_in   = 8000;
+      crc_out   = 9f36;
+    };
+    
+    V {
+      clk       = L;
+      reset     = L;
+      enable    = H;
+      fault_mask = 8000;
+      fault_value = 8000;
+      data_in   = 0001;
+      crc_out   = 2e4d;
+    };
+      }
+}
